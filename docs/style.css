@@ -10,6 +10,7 @@ body {
     radial-gradient(circle at 50% 35%, rgba(38, 53, 82, 0.22), transparent 32rem),
     #080912;
   color: #f6f1ec;
+  text-transform: lowercase;
   min-height: 100vh;
   font-family: 'Playfair Display', serif;
   overflow-x: hidden;

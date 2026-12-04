@@ -154,7 +154,7 @@ function waitForFrameTransition() {
 }
 
 function showPreparingStatus() {
-  loadingStatus.textContent = "Hazırlanıyor...";
+  loadingStatus.textContent = "hazırlanıyor...";
   loadingStatus.classList.remove("hidden");
 }
 
@@ -195,13 +195,13 @@ replayButton.addEventListener("click", async () => {
     requestAnimationFrame(animate);
   } catch (error) {
     console.error("Flower video replay failed:", error);
-    loadingStatus.textContent = "Yeniden oynatılamadı.";
+    loadingStatus.textContent = "yeniden oynatılamadı.";
   }
 });
 
 video.addEventListener("error", () => {
   console.error("Video error:", video.error);
-  loadingStatus.textContent = "Çiçek hazırlanamadı.";
+  loadingStatus.textContent = "çiçek hazırlanamadı.";
 });
 
 video.addEventListener("stalled", () => {
