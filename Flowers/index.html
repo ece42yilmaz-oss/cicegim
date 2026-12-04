@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080912">
+  <title>Çiçeğim</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- PASSWORD ENTRANCE -->
+  <div id="entrance" role="dialog" aria-labelledby="entranceTitle">
+
+    <div class="entrance-content">
+
+      <div class="secret-symbol" aria-hidden="true">✧</div>
+
+      <h1 id="entranceTitle">şifre?</h1>
+
+
+      <form id="passwordForm">
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="şifreyi gir"
+          autocomplete="current-password"
+          aria-label="Şifre"
+          aria-describedby="errorMessage"
+          required
+        >
+
+        <button type="submit">AÇ</button>
+      </form>
+
+      <div id="errorMessage" role="alert" aria-live="polite"></div>
+
+    </div>
+  </div>
+
+
+  <!-- YOUR ORIGINAL FLOWER EXPERIENCE -->
+  <main class="scene" id="flowerExperience">
+
+    <h1 class="love-heading">seni çok seviyorum</h1>
+
+    <div class="bouquet-frame">
+      <span id="loadingStatus" class="loading-status" role="status" aria-live="polite">Hazırlanıyor...</span>
+      <canvas id="bouquetCanvas" role="img" aria-label="Hareketli renkli karakterlerle gösterilen bir buket"></canvas>
+    </div>
+
+    <video
+      id="sourceVideo"
+      src="flowers.mp4"
+      muted
+      playsinline
+      preload="none"
+      hidden>
+    </video>
+
+    <audio
+      id="backgroundMusic"
+      src="Marnie_Cusk_-_Paper_Moon_Static_(mp3.pm).aac"
+      loop
+      preload="none">
+    </audio>
+
+    <p id="message">çiçeğim</p>
+    <p id="surpriseMessage" aria-live="polite">
+      bunu üç kere oynatacak kadar sever misin bilmiyorum ama 
+      küçük bir sürpriz bırakmak istedim buraya. seni gerçekten 
+      çok ama çok seviyorum çiçeğim. benim için ne kadar değerli 
+      olduğunu tahmin bile edemezsin. eğer bir gün yanında 
+      olmasam da, sana kızıp bağırıp öfkelensem de, "git, 
+      istemiyorum" desem de, aslında kalbimde olduğunu, 
+      çok sevdiğim için kırıldığımı, ve her daim kal 
+      istediğimi bil. o güzel gözlerin hep mutluluk yaşlarıyla 
+      dolsun. bir gün sevilmediğini hissedersen, buraya gel. 
+      iyi ki varsın. 
+    </p>
+    <button id="replayButton" class="replay-button" type="button" aria-label="Buketi yeniden oynat">
+      Yeniden oynat
+    </button>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

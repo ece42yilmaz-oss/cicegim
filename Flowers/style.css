@@ -1,0 +1,559 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(38, 53, 82, 0.22), transparent 32rem),
+    #080912;
+  color: #f6f1ec;
+  min-height: 100vh;
+  font-family: 'Playfair Display', serif;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.2vh, 24px);
+  padding: clamp(18px, 4vh, 36px) 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(22px, 3.2vw, 36px);
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #e8e3dc;
+  text-align: center;
+}
+
+.love-heading {
+  font-size: clamp(22px, 3.2vw, 36px);
+}
+
+.scene h1 {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 1.8s ease 0.25s, transform 1.8s ease 0.25s;
+}
+
+.entrance-content h1 {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+#flowerExperience.unlocked h1 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, #aeb7c9, transparent);
+  opacity: 0.8;
+}
+
+.bouquet-frame {
+  width: min(92vw, 900px);
+  max-height: 58vh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(6px, 1vw, 10px);
+  border: 1px solid rgba(174, 183, 201, 0.16);
+  border-radius: 12px;
+  background: rgba(8, 9, 18, 0.72);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.38),
+    inset 0 0 30px rgba(174, 183, 201, 0.035);
+  transition:
+    max-height 1.5s ease,
+    opacity 1.5s ease,
+    transform 1.5s ease,
+    padding 1.5s ease,
+    border-width 1.5s ease,
+    box-shadow 1.5s ease;
+}
+
+.bouquet-frame.removing {
+  max-height: 0;
+  padding: 0;
+  border-width: 0;
+  opacity: 0;
+  transform: scale(0.97);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.bouquet-frame::before,
+.bouquet-frame::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.bouquet-frame::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid rgba(235, 220, 228, 0.55);
+  border-left: 1px solid rgba(235, 220, 228, 0.55);
+}
+
+.bouquet-frame::after {
+  right: 8px;
+  bottom: 8px;
+  border-right: 1px solid rgba(235, 220, 228, 0.55);
+  border-bottom: 1px solid rgba(235, 220, 228, 0.55);
+}
+
+#bouquetCanvas {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+  opacity: 0;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.4));
+  transition: opacity 1.5s ease;
+}
+
+#bouquetCanvas.visible {
+  opacity: 1;
+}
+
+#message {
+  color: #cbd3e3;
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(17px, 2.2vw, 24px);
+  font-style: italic;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  text-shadow: 0 0 24px rgba(203, 211, 227, 0.22);
+  transition: opacity 3s ease, transform 3s ease;
+  min-height: 1.5em;
+}
+
+#message.show {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+#surpriseMessage {
+  display: none;
+  max-width: min(90vw, 780px);
+  color: #cbd3e3;
+  font-size: clamp(14px, 1.6vw, 17px);
+  line-height: 1.8;
+  text-align: center;
+}
+
+#surpriseMessage.show {
+  display: block;
+  animation: surpriseMessageAppear 2s ease both;
+}
+
+.loading-status {
+  position: absolute;
+  z-index: 2;
+  color: #b8becd;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: opacity 0.5s ease;
+}
+
+.loading-status.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.replay-button {
+  position: absolute;
+  right: clamp(16px, 4vw, 32px);
+  bottom: clamp(16px, 4vh, 32px);
+  width: max-content;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(174, 183, 201, 0.38);
+  border-radius: 999px;
+  background: rgba(8, 9, 18, 0.74);
+  color: #d8dce5;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease, background 0.3s ease;
+}
+
+.replay-button.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.replay-button:hover {
+  background: #d8dce5;
+  color: #080912;
+}
+
+.replay-button:focus-visible {
+  outline: 2px solid #d0aabd;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px), (max-height: 620px) {
+  .scene {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  h1 {
+    font-size: clamp(20px, 6vw, 29px);
+  }
+
+  h1::after {
+    margin-top: 8px;
+  }
+
+  .bouquet-frame {
+    width: min(94vw, 900px);
+    max-height: 52vh;
+  }
+
+  #bouquetCanvas {
+    max-height: 52vh;
+  }
+
+  .replay-button {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* PASSWORD ENTRANCE */
+
+#entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #050509;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity 1.8s ease, visibility 1.8s ease;
+}
+
+#entrance.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entrance-content {
+  width: 100%;
+  max-width: 420px;
+  animation: entranceAppear 2s ease;
+}
+
+.secret-symbol {
+  font-size: 35px;
+  color: #15253f;
+  margin-bottom: 35px;
+}
+
+.entrance-content h1 {
+  color: #d8d5d0;
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(25px, 5vw, 34px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.entrance-content p {
+  color: #888994;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
+#passwordForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+#passwordInput {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #34394a;
+  outline: none;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+#passwordInput::placeholder {
+  color: #62636e;
+  letter-spacing: 2px;
+}
+
+#passwordInput:focus {
+  border-bottom-color: #15253f;
+}
+
+#passwordForm button {
+  padding: 13px 35px;
+  background: transparent;
+  border: 1px solid #34394a;
+  color: #d8d5d0;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+#passwordForm button:hover {
+  background: #15253f;
+  border-color: #15253f;
+}
+
+#passwordForm button:focus-visible,
+#passwordInput:focus-visible {
+  outline: 2px solid #d0aabd;
+  outline-offset: 4px;
+}
+
+#passwordForm button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+#errorMessage {
+  color: #a77b85;
+  font-size: 12px;
+  margin-top: 20px;
+  min-height: 18px;
+  letter-spacing: 1px;
+}
+
+#flowerExperience {
+  display: none;
+}
+
+#flowerExperience.unlocked {
+  display: flex;
+}
+
+@keyframes entranceAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes surpriseMessageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+      radial-gradient(circle at 50% 22%, rgba(91, 61, 93, 0.24), transparent 28rem),
+      #080912;
+  }
+
+  .scene {
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: center;
+    gap: clamp(14px, 2.5svh, 22px);
+    overflow: visible;
+    padding:
+      max(24px, env(safe-area-inset-top))
+      18px
+      max(24px, env(safe-area-inset-bottom));
+  }
+
+  .love-heading {
+    max-width: 100%;
+    font-size: clamp(23px, 7vw, 32px);
+    letter-spacing: 0.04em;
+  }
+
+  h1::after {
+    width: 56px;
+    margin-top: 10px;
+  }
+
+  .bouquet-frame {
+    width: min(100%, 520px);
+    max-height: min(50svh, 420px);
+    padding: 7px;
+    border-radius: 18px;
+    box-shadow:
+      0 20px 56px rgba(0, 0, 0, 0.42),
+      inset 0 0 28px rgba(174, 183, 201, 0.05);
+  }
+
+  .bouquet-frame::before,
+  .bouquet-frame::after {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bouquet-frame::before {
+    top: 7px;
+    left: 7px;
+  }
+
+  .bouquet-frame::after {
+    right: 7px;
+    bottom: 7px;
+  }
+
+  #bouquetCanvas {
+    max-height: min(50svh, 420px);
+    border-radius: 11px;
+  }
+
+  #message {
+    font-size: clamp(19px, 5.5vw, 23px);
+    line-height: 1.5;
+  }
+
+  #surpriseMessage {
+    width: min(100%, 38rem);
+    padding: 18px 20px;
+    border: 1px solid rgba(174, 183, 201, 0.14);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(28, 29, 45, 0.78), rgba(13, 14, 25, 0.82));
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.85;
+    text-align: left;
+  }
+
+  .loading-status {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  #flowerExperience.unlocked .replay-button.visible {
+    position: static;
+    min-height: 48px;
+    margin-top: 2px;
+    padding: 0 22px;
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(25, 27, 42, 0.9);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  #entrance {
+    padding:
+      max(24px, env(safe-area-inset-top))
+      20px
+      max(24px, env(safe-area-inset-bottom));
+  }
+
+  .entrance-content {
+    max-width: 390px;
+    padding: 32px 24px 26px;
+    border: 1px solid rgba(174, 183, 201, 0.14);
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 50% 0, rgba(91, 61, 93, 0.2), transparent 65%),
+      rgba(12, 13, 23, 0.92);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  }
+
+  .secret-symbol {
+    margin-bottom: 22px;
+    color: #d0aabd;
+  }
+
+  .entrance-content h1 {
+    margin-bottom: 20px;
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  #passwordForm {
+    gap: 16px;
+  }
+
+  #passwordInput {
+    min-height: 50px;
+    padding: 12px;
+    border-bottom-color: rgba(174, 183, 201, 0.3);
+    font-size: 16px;
+  }
+
+  #passwordForm button {
+    min-width: 132px;
+    min-height: 48px;
+    padding: 0 28px;
+    border-radius: 999px;
+    letter-spacing: 0.2em;
+  }
+
+  #errorMessage {
+    margin-top: 14px;
+  }
+}
